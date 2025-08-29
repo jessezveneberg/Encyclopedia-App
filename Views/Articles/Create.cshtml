@@ -1,0 +1,79 @@
+﻿@model EncyclopediaApp.ViewModels.ArticleEditViewModel
+
+<h1>Додати нову статтю</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Article.Title" class="control-label"></label>
+                <input asp-for="Article.Title" class="form-control" />
+                <span asp-validation-for="Article.Title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Article.Content" class="control-label"></label>
+                <textarea asp-for="Article.Content" class="form-control" rows="10"></textarea>
+                <span asp-validation-for="Article.Content" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Article.CategoryId" class="control-label"></label>
+                <select asp-for="Article.CategoryId" class="form-control"
+                        asp-items="@(new SelectList(Model.Categories, "Id", "Name"))">
+                    <option value="">-- Оберіть категорію --</option>
+                </select>
+                <span asp-validation-for="Article.CategoryId" class="text-danger"></span>
+                @if (!Model.Categories.Any())
+                {
+                    <div class="text-danger">Категорії відсутні. Додайте категорії у базі даних.</div>
+                }
+            </div>
+            <div class="form-group">
+                <label asp-for="Article.MediaUrl" class="control-label"></label>
+                <input asp-for="Article.MediaUrl" class="form-control" />
+                <span asp-validation-for="Article.MediaUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Article.MediaType" class="control-label"></label>
+                <select asp-for="Article.MediaType" class="form-control"
+                        asp-items="Html.GetEnumSelectList<MediaType>()">
+                    <option value="">-- Оберіть тип медіа --</option>
+                </select>
+                <span asp-validation-for="Article.MediaType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label for="SelectedTagIds" class="control-label">Теги</label>
+                <select asp-for="SelectedTagIds" class="form-control" multiple
+                        asp-items="@(new SelectList(Model.AllTags, "Id", "Name"))">
+                </select>
+                @if (!Model.AllTags.Any())
+                {
+                    <div class="text-danger">Теги відсутні. Додайте теги у базі даних.</div>
+                }
+            </div>
+            <div class="form-group">
+                <h3>Дебаг-інформація:</h3>
+                <p>Заголовок: @Model.Article.Title</p>
+                <p>Вміст: @(Model.Article.Content ?? "Порожній")</p>
+                <p>Категорія (CategoryId): @(Model.Article.CategoryId.HasValue ? Model.Article.CategoryId.ToString() : "Не обрано")</p>
+                <p>Media URL: @(Model.Article.MediaUrl ?? "Порожній")</p>
+                <p>Media Type: @Model.Article.MediaType</p>
+                <p>Обрані теги: @string.Join(", ", Model.SelectedTagIds ?? new List<int>())</p>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Створити" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Назад до списку</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

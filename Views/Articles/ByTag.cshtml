@@ -1,0 +1,31 @@
+﻿@model IEnumerable<EncyclopediaApp.Models.Article>
+
+@{
+    ViewData["Title"] = $"Статті з тегом: {ViewBag.TagName}";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Назва</th>
+            <th>Категорія</th>
+            <th>Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var article in Model)
+        {
+            <tr>
+                <td>@article.Title</td>
+                <td>@article.Category?.Name</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@article.Id" class="btn btn-info btn-sm">Деталі</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Назад до списку</a>

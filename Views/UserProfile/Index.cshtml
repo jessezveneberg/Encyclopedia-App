@@ -1,0 +1,82 @@
+﻿@model EncyclopediaApp.ViewModels.UserProfileViewModel
+
+<h1>Мій профіль</h1>
+
+<hr />
+<h2>Закладки</h2>
+@if (Model.Bookmarks == null || !Model.Bookmarks.Any())
+{
+    <p>У вас немає закладок.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Стаття</th>
+                <th>Категорія</th>
+                <th>Дата додавання</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var bookmark in Model.Bookmarks)
+            {
+                <tr>
+                    <td>
+                        <a asp-controller="Articles" asp-action="Details" asp-route-id="@bookmark.ArticleId">@bookmark.Article.Title</a>
+                    </td>
+                    <td>@bookmark.Article.Category.Name</td>
+                    <td>@bookmark.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        <form asp-controller="Bookmarks" asp-action="ToggleBookmark" method="post" style="display:inline;">
+                            <input type="hidden" name="articleId" value="@bookmark.ArticleId" />
+                            <button type="submit" class="btn btn-danger btn-sm">Видалити</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<h2>Історія переглядів</h2>
+@if (Model.ViewHistory == null || !Model.ViewHistory.Any())
+{
+    <p>У вас немає історії переглядів.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Стаття</th>
+                <th>Категорія</th>
+                <th>Дата перегляду</th>
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var history in Model.ViewHistory)
+            {
+                <tr>
+                    <td>
+                        <a asp-controller="Articles" asp-action="Details" asp-route-id="@history.ArticleId">@history.Article.Title</a>
+                    </td>
+                    <td>@history.Article.Category.Name</td>
+                    <td>@history.ViewedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                    <td>
+                        <form asp-action="DeleteHistoryEntry" method="post" style="display:inline;">
+                            <input type="hidden" name="historyId" value="@history.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Ви впевнені, що хочете видалити цей запис з історії?')">Видалити</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div>
+    <a asp-controller="Articles" asp-action="Index" class="btn btn-primary">Назад до списку статей</a>
+</div>

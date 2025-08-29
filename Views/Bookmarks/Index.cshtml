@@ -1,0 +1,69 @@
+﻿@model IEnumerable<EncyclopediaApp.Models.Bookmark>
+
+<h1>Мої закладки</h1>
+
+<hr />
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @TempData["Success"]
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger" role="alert">
+        @TempData["Error"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <p>У вас немає закладок.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.FirstOrDefault().Article.Title)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FirstOrDefault().Article.Category.Name)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FirstOrDefault().CreatedAt)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Article.Title)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Article.Category.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.CreatedAt)
+                    </td>
+                    <td>
+                        <a asp-controller="Articles" asp-action="Details" asp-route-id="@item.ArticleId">Деталі</a> |
+                        <form asp-action="ToggleBookmark" method="post" style="display:inline;">
+                            <input type="hidden" name="articleId" value="@item.ArticleId" />
+                            <button type="submit" class="btn btn-link">Видалити з закладок</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div>
+    <a asp-controller="Articles" asp-action="Index">Назад до списку статей</a>
+</div>
